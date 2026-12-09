@@ -80,7 +80,7 @@ export function App() {
                 : ""
                 }`}
             >
-              Stories
+              Short stories &amp; Poetry
             </button>
             <a
               href="#contact"
