@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Mail } from "lucide-react";
 import { NovelHero } from "./components/NovelHero";
 import { StoriesSection } from "./components/StoriesSection";
-import type { Poem, Story } from "./components/StoriesSection";
 
 const ActiveSection = {
   Novel: "novel",
@@ -19,29 +18,6 @@ const NOVEL_BLURB = [
   "When two shattered souls snap together like puzzle pieces, it's difficult to tell whether you're being fixed, or losing touch with your own identity.",
   "So when Lucinda, a young lady without a past, meets Samuel, a fellow who sees no future for himself, a deathly duo forms.",
   "But as their fates become intertwined, they discover the chilling truth behind the ties which bind them, and the double-edged sword of unwavering devotion.",
-];
-
-const SHORT_WORKS: Story[] = [
-  {
-    title: "Cartography",
-    year: "2026",
-    description:
-      "Short fiction exploring memory, distance, and the quiet maps we draw between people.",
-    link: "#cartography",
-  },
-  {
-    title: "Apathy",
-    year: "2026",
-    description: "A meditation on stillness and modern detachment.",
-    link: "#apathy",
-  },
-  {
-    title: "The Shallows",
-    year: "2020",
-    description:
-      "Early flash fiction examining what lingers just beneath the surface.",
-    link: "#the-shallows",
-  },
 ];
 
 export function App() {
@@ -102,9 +78,7 @@ export function App() {
             />
           )}
 
-          {activeSection === ActiveSection.Stories && (
-            <StoriesSection stories={SHORT_WORKS} />
-          )}
+          {activeSection === ActiveSection.Stories && <StoriesSection />}
         </main>
 
         {/* Footer */}

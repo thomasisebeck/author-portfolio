@@ -1,11 +1,18 @@
 import React, { useMemo, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 export interface Story {
   title: string;
   year: string;
+  genre?: string;
   description: string;
-  link: string;
+  link?: string;
+  paragraphs: string[];
 }
 
 export interface Poem {
@@ -19,11 +26,54 @@ export interface Poem {
 interface StoriesSectionProps {
   heading?: string;
   subheading?: string;
-  stories: Story[];
+  stories?: Story[];
   poems?: Poem[];
 }
 
-export const POEMS: Poem[] = [
+const STORIES: Story[] = [
+  {
+    title: "Cartography",
+    year: "2026",
+    genre: "Short Fiction",
+    description:
+      "Short fiction exploring memory, distance, and the quiet maps we draw between people.",
+    link: "#cartography",
+    paragraphs: [
+      "Before paper charts existed, sailors measured distance in the number of days a headland stayed visible over the stern. Long after the granite cliffs had dipped below the curve of the sea, they still steered by the angle at which the last lighthouse had faded.",
+      "Years later, cleaning out the cedar drawer beside the window, I found the folded napkin on which you had sketched the route from the train station to your old apartment-three blocks east past the bakery, a sharp turn by the sycamore, an X marked with a borrowed fountain pen.",
+      "Neither the bakery nor the sycamore is there anymore, and the street has been renamed twice since that autumn. Yet whenever I walk through an unfamiliar city at dusk, I still find myself measuring corners by the proportions of your handwriting.",
+      "Perhaps that is all memory really is: not an archive kept under glass, but a hand-drawn map updated in the margins long after the coastline has changed.",
+    ],
+  },
+  {
+    title: "Apathy",
+    year: "2026",
+    genre: "Essay & Meditation",
+    description: "A meditation on stillness and modern detachment.",
+    link: "#apathy",
+    paragraphs: [
+      "It rarely arrives like a storm. More often, detachment settles in the way dust gathers on an unused windowsill-so gradually that you mistake the grey film for the natural color of the wood.",
+      "Outside, the city continues its familiar choreography: sirens tapering off toward the avenue, coffee cups cooling on metal tables, a thousand small urgencies flickering across glass screens. None of it feels hostile; it simply feels slightly out of focus, as though watched through thick aquarium glass.",
+      "We are taught to fear grief and anger because they are loud, yet there is a quieter gravity in feeling nothing at all. Stillness can be a refuge after long noise, a room where nothing asks to be answered.",
+      "The danger is lingering there until the latch clicks shut-until you forget that the coldness inside the room is not peace, only the absence of weather.",
+    ],
+  },
+  {
+    title: "The Shallows",
+    year: "2020",
+    genre: "Flash Fiction",
+    description:
+      "Early flash fiction examining what lingers just beneath the surface.",
+    link: "#the-shallows",
+    paragraphs: [
+      "At low tide, the cove looked harmless-ankle-deep water warming over pale sandbars, minnows darting between smooth basalt stones.",
+      "Only when the sun dropped low enough to cut the glare from the surface could you see the darker outlines resting two feet down: the ribs of an old skiff, a rusted anchor chain, and the sudden drop-off where the shelf gave way to cold, green water.",
+      "We spent the whole afternoon wading along the edge, careful never to step past the line where the sand turned cool beneath our heels, pretending the shallow water was all there was.",
+    ],
+  },
+];
+
+const POEMS: Poem[] = [
   {
     title: "To This Day",
     year: "2026",
@@ -64,7 +114,7 @@ export const POEMS: Poem[] = [
       "                              yet the day",
       "                              You chose to go",
       "                              my heart ",
-      "",
+
       "                         b",
       "                                     u",
 
@@ -229,7 +279,7 @@ export const POEMS: Poem[] = [
       "",
       "We would write letters at first",
       "As though nothing had changed",
-      "Yet the moon cannot remain full forever—",
+      "Yet the moon cannot remain full forever-",
       "And so too did our exchanges wane",
       "",
       "Perhaps, I thought",
@@ -367,11 +417,16 @@ type WritingTab = (typeof WritingTab)[keyof typeof WritingTab];
 export const StoriesSection: React.FC<StoriesSectionProps> = ({
   heading = "Selected Writing",
   subheading = "Short fiction, essays, and verse, free to read.",
-  stories,
+  stories = STORIES,
   poems = POEMS,
 }) => {
   const [activeTab, setActiveTab] = useState<WritingTab>(WritingTab.Stories);
+  const [selectedStoryIndex, setSelectedStoryIndex] = useState<number | null>(
+    null,
+  );
   const [poemIndex, setPoemIndex] = useState(0);
+
+  const storyList = stories.length > 0 ? stories : [];
 
   // Group poems by genre and order each group by year (newest first)
   const groupedPoems = useMemo(() => {
@@ -415,6 +470,8 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
   };
 
   const currentPoem = poems[poemIndex];
+  const activeStory =
+    selectedStoryIndex !== null ? storyList[selectedStoryIndex] : null;
 
   return (
     <section id="stories" className="py-16 sm:py-20">
@@ -439,7 +496,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
             type="button"
             role="tab"
             aria-selected={activeTab === WritingTab.Stories}
-            onClick={() => setActiveTab(WritingTab.Stories)}
+            onClick={() => {
+              setActiveTab(WritingTab.Stories);
+              setSelectedStoryIndex(null);
+            }}
             className={`cursor-pointer rounded-md px-4 py-2 text-sm font-medium transition-all ${activeTab === WritingTab.Stories
               ? "bg-white text-stone-900 shadow-xs"
               : "text-stone-600 hover:text-stone-900"
@@ -462,36 +522,122 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
         </div>
       </div>
 
-      {/* Tab 1: Short Stories List */}
-      {activeTab === WritingTab.Stories && (
-        <div className="divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
-          {stories.map((story) => (
-            <a
-              key={story.title}
-              href={story.link}
-              className="group grid grid-cols-1 items-center gap-2 px-3 py-6 transition-colors hover:bg-stone-200/40 md:grid-cols-12 md:gap-6"
-            >
-              <div className="md:col-span-4">
-                <span className="block text-xs font-bold text-amber-700">
-                  {story.year}
+      {/* Tab 1: Short Stories List OR Inline Story Reader */}
+      {activeTab === WritingTab.Stories &&
+        (activeStory && selectedStoryIndex !== null ? (
+          <article className="rounded-xl border border-stone-200/90 bg-white/80 p-6 shadow-xs sm:p-10">
+            <div className="mx-auto max-w-2xl">
+              {/* Top Bar: Back to Index + Counter */}
+              <div className="mb-6 flex items-center justify-between border-b border-stone-200/70 pb-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedStoryIndex(null)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to Short Stories
+                </button>
+                <span className="text-sm text-stone-400">
+                  {selectedStoryIndex + 1} / {storyList.length}
                 </span>
-                <h3 className="mt-0.5 font-serif text-xl font-normal text-stone-900 group-hover:text-amber-800">
-                  {story.title}
+              </div>
+
+              {/* Story Title & Metadata */}
+              <header className="mb-8">
+                <span className="block text-xs font-bold tracking-wider text-amber-700 uppercase">
+                  {activeStory.genre ?? "Short Story"} • {activeStory.year}
+                </span>
+                <h3 className="mt-1.5 font-serif text-2xl font-normal text-stone-900 sm:text-3xl">
+                  {activeStory.title}
                 </h3>
+              </header>
+
+              {/* Story Paragraphs */}
+              <div className="space-y-5 font-serif text-lg leading-[1.85] text-stone-800">
+                {activeStory.paragraphs.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={
+                      idx === 0
+                        ? "first-letter:float-left first-letter:mr-2.5 first-letter:font-serif first-letter:text-4xl first-letter:leading-none first-letter:text-amber-800"
+                        : ""
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
 
-              <p className="text-base leading-relaxed text-stone-600 md:col-span-6 sm:text-[1.08rem]">
-                {story.description}
-              </p>
+              {/* Bottom Story Navigation */}
+              <div className="mt-10 flex items-center justify-between border-t border-stone-200/70 pt-6">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedStoryIndex(
+                      selectedStoryIndex === 0
+                        ? storyList.length - 1
+                        : selectedStoryIndex - 1,
+                    )
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
+                >
+                  <ChevronLeft className="h-4 w-4" /> Previous
+                </button>
 
-              <div className="mt-2 flex items-center gap-1 text-base font-medium text-stone-900 md:col-span-2 md:mt-0 md:justify-end">
-                <span>Read</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <button
+                  type="button"
+                  onClick={() => setSelectedStoryIndex(null)}
+                  className="cursor-pointer text-sm font-medium text-stone-600 transition-colors hover:text-stone-950"
+                >
+                  All Stories
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedStoryIndex(
+                      selectedStoryIndex === storyList.length - 1
+                        ? 0
+                        : selectedStoryIndex + 1,
+                    )
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
+                >
+                  Next <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
-            </a>
-          ))}
-        </div>
-      )}
+            </div>
+          </article>
+        ) : (
+          <div className="divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
+            {storyList.map((story, index) => (
+              <button
+                key={story.title}
+                type="button"
+                onClick={() => setSelectedStoryIndex(index)}
+                className="group grid w-full cursor-pointer grid-cols-1 items-center gap-2 px-3 py-6 text-left transition-colors hover:bg-stone-200/40 md:grid-cols-12 md:gap-6"
+              >
+                <div className="md:col-span-4">
+                  <span className="block text-xs font-bold text-amber-700">
+                    {story.year}
+                    {story.genre ? ` • ${story.genre}` : ""}
+                  </span>
+                  <h3 className="mt-0.5 font-serif text-xl font-normal text-stone-900 group-hover:text-amber-800">
+                    {story.title}
+                  </h3>
+                </div>
+
+                <p className="text-base leading-relaxed text-stone-600 sm:text-[1.08rem] md:col-span-6">
+                  {story.description}
+                </p>
+
+                <div className="mt-2 flex items-center gap-1 text-base font-medium text-stone-900 md:col-span-2 md:mt-0 md:justify-end">
+                  <span>Read</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </button>
+            ))}
+          </div>
+        ))}
 
       {/* Tab 2: Genre Index Sidebar + Poetry Carousel */}
       {activeTab === WritingTab.Poetry && currentPoem && (
