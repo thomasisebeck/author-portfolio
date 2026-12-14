@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { Mail } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 import { NovelHero } from "./components/NovelHero";
+import { FirstChapters } from "./components/FirstChapters";
 import { StoriesSection } from "./components/StoriesSection";
 
 const ActiveSection = {
   Novel: "novel",
+  Sample: "sample",
   Stories: "stories",
 } as const;
 
 type ActiveSection = (typeof ActiveSection)[keyof typeof ActiveSection];
 
 const NOVEL_INTRO =
-  "Five years in the making, What's Right With You? is a psychological story about codependency, memory, and the quiet terror of being truly known. Spin the cover to inspect the jacket, read the opening chapter, or explore shorter fiction below.";
+  "Five years in the making, What's Right With You? is a psychological story about codependency, memory, and the quiet terror of being truly known. Read the opening chapter or grab an epub free of charge.";
 
 const NOVEL_BLURB = [
   "Most feel accomplished on their twenty-first birthday.\nI cried.",
@@ -25,6 +27,11 @@ export function App() {
     ActiveSection.Novel,
   );
 
+  const navigateTo = (section: ActiveSection) => {
+    setActiveSection(section);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen bg-[#fbf9f5] font-sans text-stone-900 antialiased selection:bg-amber-200/60">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
@@ -32,7 +39,7 @@ export function App() {
         <header className="flex items-center justify-between border-b border-stone-200/80 py-8">
           <button
             type="button"
-            onClick={() => setActiveSection(ActiveSection.Novel)}
+            onClick={() => navigateTo(ActiveSection.Novel)}
             className="cursor-pointer font-serif text-xl font-normal text-stone-900"
           >
             Thomas Isebeck
@@ -40,8 +47,9 @@ export function App() {
           <nav className="flex gap-7 text-base font-medium text-stone-600">
             <button
               type="button"
-              onClick={() => setActiveSection(ActiveSection.Novel)}
-              className={`cursor-pointer transition-colors hover:text-stone-950 ${activeSection === ActiveSection.Novel
+              onClick={() => navigateTo(ActiveSection.Novel)}
+              className={`cursor-pointer transition-colors hover:text-stone-950 ${activeSection === ActiveSection.Novel ||
+                activeSection === ActiveSection.Sample
                 ? "text-stone-950 underline decoration-amber-700 underline-offset-8"
                 : ""
                 }`}
@@ -50,7 +58,7 @@ export function App() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection(ActiveSection.Stories)}
+              onClick={() => navigateTo(ActiveSection.Stories)}
               className={`cursor-pointer transition-colors hover:text-stone-950 ${activeSection === ActiveSection.Stories
                 ? "text-stone-950 underline decoration-amber-700 underline-offset-8"
                 : ""
@@ -72,10 +80,31 @@ export function App() {
             <NovelHero
               title="What's Right With You?"
               author="Thomas Isebeck"
+              buyLink="https://a.co/d/04Vhhi52"
               coverUrl="/cover"
               intro={NOVEL_INTRO}
               blurbParagraphs={NOVEL_BLURB}
+              onReadSample={() => navigateTo(ActiveSection.Sample)}
             />
+          )}
+
+          {activeSection === ActiveSection.Sample && (
+            <div>
+              <div className="pt-8">
+                <button
+                  type="button"
+                  onClick={() => navigateTo(ActiveSection.Novel)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to Novel Overview
+                </button>
+              </div>
+              <FirstChapters
+                bookTitle="What's Right With You?"
+                amazonUrl="https://a.co/d/04Vhhi52"
+                epubUrl="/whats-right-with-you.epub"
+              />
+            </div>
           )}
 
           {activeSection === ActiveSection.Stories && <StoriesSection />}
