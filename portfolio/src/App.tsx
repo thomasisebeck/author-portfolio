@@ -3,6 +3,7 @@ import { ArrowLeft, Mail } from "lucide-react";
 import { NovelHero } from "./components/NovelHero";
 import { FirstChapters } from "./components/FirstChapters";
 import { StoriesSection } from "./components/StoriesSection";
+import { ContactModal } from "./components/ContactModal";
 
 const ActiveSection = {
   Novel: "novel",
@@ -26,6 +27,7 @@ export function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>(
     ActiveSection.Novel,
   );
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   const navigateTo = (section: ActiveSection) => {
     setActiveSection(section);
@@ -66,15 +68,15 @@ export function App() {
             >
               Short stories &amp; Poetry
             </button>
-            <a
-              href="#contact"
-              className="transition-colors hover:text-stone-950"
+            <button
+              type="button"
+              onClick={() => setIsContactOpen(true)}
+              className={`cursor-pointer transition-colors hover:text-stone-950`}
             >
-              Contact
-            </a>
+              Contact me
+            </button>
           </nav>
         </header>
-
         <main>
           {activeSection === ActiveSection.Novel && (
             <NovelHero
@@ -109,21 +111,30 @@ export function App() {
 
           {activeSection === ActiveSection.Stories && <StoriesSection />}
         </main>
-
         {/* Footer */}
         <footer
           id="contact"
-          className="flex flex-col items-center justify-between gap-4 border-t border-stone-200/80 py-10 text-base text-stone-500 sm:flex-row"
+          className="fixed inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-4 border-t border-stone-200/80 bg-white/95 py-2 text-base text-stone-500 backdrop-blur-sm sm:flex-row"
         >
-          <p>&copy; {new Date().getFullYear()} Thomas Isebeck</p>
-          <a
-            href="mailto:hello@example.com"
-            className="inline-flex items-center gap-2 font-medium text-stone-800 transition-colors hover:text-amber-700"
-          >
-            <Mail className="h-4 w-4" /> Get in touch
-          </a>
-        </footer>
+          <div className="mx-auto flex w-full max-w-5xl justify-between px-6">
+            <p>&copy; {new Date().getFullYear()} Thomas Isebeck</p>
+            <button
+              type="button"
+              onClick={() => setIsContactOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-2 font-medium text-stone-800 transition-colors hover:text-amber-700"
+            >
+              <Mail className="h-4 w-4" />
+              <span>Get in touch</span>
+            </button>
+          </div>
+        </footer>{" "}
       </div>
+
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        accessKey="YOUR_WEB3FORMS_KEY"
+      />
     </div>
   );
 }
