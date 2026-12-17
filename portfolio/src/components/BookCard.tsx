@@ -3,6 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
+  Lightformer,
   OrbitControls,
   useTexture,
 } from "@react-three/drei";
@@ -12,6 +13,34 @@ export interface BookCardProps {
   coverUrl?: string;
   title: string;
   author: string;
+}
+
+let cachedPageTexture: THREE.CanvasTexture | null = null;
+
+function getPageEdgeTexture(): THREE.CanvasTexture {
+  if (cachedPageTexture) return cachedPageTexture;
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 128;
+
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#f5f0e6";
+  ctx.fillRect(0, 0, 128, 128);
+
+  for (let i = 0; i < 128; i += 2) {
+    ctx.fillStyle =
+      i % 4 === 0 ? "rgba(180, 170, 155, 0.35)" : "rgba(255, 255, 255, 0.4)";
+    ctx.fillRect(0, i, 128, 1);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  cachedPageTexture = texture;
+  return texture;
 }
 
 function createPageEdgeTexture(): THREE.CanvasTexture {
@@ -49,7 +78,7 @@ const BookMesh: React.FC<{ basePath: string }> = ({ basePath }) => {
     tex.colorSpace = THREE.SRGBColorSpace;
   });
 
-  const pageTex = useMemo(() => createPageEdgeTexture(), []);
+  const pageTex = useMemo(() => getPageEdgeTexture(), []);
 
   useFrame((state) => {
     if (!groupRef.current) return;
@@ -145,7 +174,20 @@ export const BookCard: React.FC<BookCardProps> = ({
         <directionalLight position={[5, 8, 5]} intensity={0.85} />
         <directionalLight position={[-5, -2, -4]} intensity={0.35} />
 
-        <Environment preset="apartment" environmentIntensity={0.35} />
+        <Environment resolution={64} frames={1} environmentIntensity={0.35}>
+          <Lightformer
+            form="rect"
+            intensity={2}
+            position={[0, 5, 2]}
+            scale={[10, 10, 1]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1}
+            position={[-5, 2, -2]}
+            scale={[10, 5, 1]}
+          />
+        </Environment>
 
         <Suspense fallback={null}>
           <BookMesh basePath={coverUrl} />
@@ -157,6 +199,7 @@ export const BookCard: React.FC<BookCardProps> = ({
           scale={8}
           blur={2.6}
           far={4}
+          frames={1}
         />
 
         <OrbitControls enableZoom={false} enablePan={false} />

@@ -5,7 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { FormattedParagraph } from "./FormattedParagraph";
+import { FadeInParagraph } from "./FadeInPagaragraph";
 
 export interface Story {
   title: string;
@@ -30,6 +30,46 @@ interface StoriesSectionProps {
   stories?: Story[];
   poems?: Poem[];
 }
+
+const FadeInPoemLine: React.FC<{
+  line: string;
+  delayMs: number;
+  isShaped?: boolean;
+}> = ({ line, delayMs, isShaped }) => {
+  const [replayKey, setReplayKey] = useState(0);
+
+  if (isShaped) {
+    return (
+      <span
+        key={replayKey}
+        onClick={() => setReplayKey((k) => k + 1)}
+        className="fade-in-text block cursor-pointer"
+        style={{
+          animationDelay: replayKey === 0 ? `${delayMs}ms` : "0ms",
+          WebkitAnimationDelay: replayKey === 0 ? `${delayMs}ms` : "0ms",
+        }}
+        title="Click to replay fade-in"
+      >
+        {line || " "}
+      </span>
+    );
+  }
+
+  return (
+    <p
+      key={replayKey}
+      onClick={() => setReplayKey((k) => k + 1)}
+      className="fade-in-text cursor-pointer"
+      style={{
+        animationDelay: replayKey === 0 ? `${delayMs}ms` : "0ms",
+        WebkitAnimationDelay: replayKey === 0 ? `${delayMs}ms` : "0ms",
+      }}
+      title="Click to replay fade-in"
+    >
+      {line}
+    </p>
+  );
+};
 
 const STORIES: Story[] = [
   {
@@ -486,7 +526,7 @@ type WritingTab = (typeof WritingTab)[keyof typeof WritingTab];
 
 export const StoriesSection: React.FC<StoriesSectionProps> = ({
   heading = "Selected Writing",
-  subheading = "Short fiction, essays, and verse, free to read.",
+  subheading = "Short fiction, essays, and verse.",
   stories = STORIES,
   poems = POEMS,
 }) => {
@@ -631,9 +671,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   ) {
                     return (
                       <div
-                        key={idx}
+                        key={`${activeStory.title}-${idx}`}
                         aria-hidden="true"
-                        className="py-3 text-center text-sm tracking-[0.5em] text-stone-400"
+                        className="fade-in-text py-3 text-center text-sm tracking-[0.5em] text-stone-400"
+                        style={{ animationDelay: `${idx * 120}ms` }}
                       >
                         {"\u2022 \u2022 \u2022"}
                       </div>
@@ -641,9 +682,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   }
 
                   return (
-                    <FormattedParagraph
-                      key={idx}
+                    <FadeInParagraph
+                      key={`${activeStory.title}-${idx}`}
                       text={paragraph}
+                      delayMs={idx * 120}
                       className={
                         idx === 0
                           ? "first-letter:float-left first-letter:mr-2.5 first-letter:font-serif first-letter:text-4xl first-letter:leading-none first-letter:text-amber-800"
@@ -653,7 +695,6 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   );
                 })}
               </div>
-
               {/* Bottom Story Navigation */}
               <div className="mt-10 flex items-center justify-between border-t border-stone-200/70 pt-6">
                 <button
@@ -787,7 +828,14 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
               {currentPoem.shaped ? (
                 <div className="overflow-x-auto rounded-lg border border-stone-200/80 bg-[#fbf9f5] p-5 sm:p-7">
                   <pre className="min-w-max font-mono text-[11px] leading-[1.65] text-stone-800 sm:text-xs md:text-[13px]">
-                    {currentPoem.lines.join("\n")}
+                    {currentPoem.lines.map((line, idx) => (
+                      <FadeInPoemLine
+                        key={`${currentPoem.title}-${idx}`}
+                        line={line}
+                        delayMs={idx * 50}
+                        isShaped
+                      />
+                    ))}
                   </pre>
                 </div>
               ) : (
@@ -796,7 +844,11 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                     line === "" ? (
                       <div key={idx} className="h-4" aria-hidden="true" />
                     ) : (
-                      <p key={idx}>{line}</p>
+                      <FadeInPoemLine
+                        key={`${currentPoem.title}-${idx}`}
+                        line={line}
+                        delayMs={idx * 70}
+                      />
                     ),
                   )}
                 </div>

@@ -7,7 +7,7 @@ import {
   Download,
 } from "lucide-react";
 import firstChaptersData from "../data/firstChapters.json";
-import FormattedParagraph from "./FormattedParagraph";
+import { FadeInParagraph } from "./FadeInPagaragraph";
 
 export interface Chapter {
   number: number;
@@ -24,8 +24,6 @@ interface FirstChaptersProps {
   amazonUrl?: string;
   epubUrl?: string;
 }
-
-/** Safely renders plain text plus <em> and <strong> tags exported from docx */
 
 export const FirstChapters: React.FC<FirstChaptersProps> = ({
   id = "read-sample",
@@ -149,16 +147,23 @@ export const FirstChapters: React.FC<FirstChaptersProps> = ({
                 ) {
                   return (
                     <div
-                      key={idx}
+                      key={`${currentChapter.number}-${idx}`}
                       aria-hidden="true"
-                      className="py-3 text-center text-sm tracking-[0.5em] text-stone-400"
+                      className="fade-in-text py-3 text-center text-sm tracking-[0.5em] text-stone-400"
+                      style={{ animationDelay: `${idx * 120}ms` }}
                     >
                       {"\u2022 \u2022 \u2022"}
                     </div>
                   );
                 }
 
-                return <FormattedParagraph key={idx} text={paragraph} />;
+                return (
+                  <FadeInParagraph
+                    key={`${currentChapter.number}-${idx}`}
+                    text={paragraph}
+                    delayMs={idx * 120}
+                  />
+                );
               })}
             </div>
 
