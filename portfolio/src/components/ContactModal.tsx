@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, Mail, Send, X } from "lucide-react";
+import { CheckCircle2, Send, X } from "lucide-react";
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  accessKey: string; // From web3forms.com (free, 250 submissions/mo)
+  accessKey: string;
 }
 
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
   onClose,
-  accessKey,
+  accessKey = "f61919404828236effd2c703f132634397c4dcb5d74dccbf908d4e4e6df53d4e",
 }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,31 +31,45 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (botcheck) return;
 
     setStatus("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Reader message from ${name}`,
-          from_name: "Author Website",
-          name,
-          email,
-          message,
-          botcheck: "",
+      const [protonRes, zohoRes] = await Promise.all([
+        // 1. Deliver to proton mail
+        fetch("https://formsubmit.app/f/nqnayyyjz3", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _gotcha: "",
+          }),
         }),
-      });
 
-      const data = await response.json();
-      if (data.success) {
+        // 2. Deliver to Zoho mail
+        fetch("https://formsubmit.app/f/x59krwcjg2", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _gotcha: "",
+          }),
+        }),
+      ]);
+
+      if (protonRes.ok && zohoRes.ok) {
         setStatus("sent");
         setName("");
         setEmail("");
@@ -97,6 +111,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             >
               Get in touch
             </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-stone-900">
+              Let me know what your thoughts are on my writing, or order a book!
+              I'd be keen for a chat!
+            </p>
           </div>
           <button
             type="button"
@@ -162,7 +180,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 htmlFor="contact-email"
                 className="mb-1.5 block text-xs font-bold tracking-wider text-stone-700 uppercase"
               >
-                Your Email
+                Your Email <br />
+                <span className="font-normal tracking-normal text-stone-500 normal-case">
+                  ( your email address is not stored anywhere and remains
+                  confidential )
+                </span>
               </label>
               <input
                 id="contact-email"
@@ -205,7 +227,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              {status === "sending" ? "Sending..." : "Send Message"}
+              {status === "sending"
+                ? "Sending, this may take a moment..."
+                : "Send Message"}
             </button>
           </form>
         )}

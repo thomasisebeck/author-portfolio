@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { FormattedParagraph } from "./FormattedParagraph";
 
 export interface Story {
   title: string;
@@ -32,43 +33,154 @@ interface StoriesSectionProps {
 
 const STORIES: Story[] = [
   {
-    title: "Cartography",
-    year: "2026",
-    genre: "Short Fiction",
-    description:
-      "Short fiction exploring memory, distance, and the quiet maps we draw between people.",
-    link: "#cartography",
-    paragraphs: [
-      "Before paper charts existed, sailors measured distance in the number of days a headland stayed visible over the stern. Long after the granite cliffs had dipped below the curve of the sea, they still steered by the angle at which the last lighthouse had faded.",
-      "Years later, cleaning out the cedar drawer beside the window, I found the folded napkin on which you had sketched the route from the train station to your old apartment-three blocks east past the bakery, a sharp turn by the sycamore, an X marked with a borrowed fountain pen.",
-      "Neither the bakery nor the sycamore is there anymore, and the street has been renamed twice since that autumn. Yet whenever I walk through an unfamiliar city at dusk, I still find myself measuring corners by the proportions of your handwriting.",
-      "Perhaps that is all memory really is: not an archive kept under glass, but a hand-drawn map updated in the margins long after the coastline has changed.",
-    ],
-  },
-  {
     title: "Apathy",
     year: "2026",
-    genre: "Essay & Meditation",
-    description: "A meditation on stillness and modern detachment.",
+    genre: "Short Allegorical Fiction",
+    description: "A dialogue on the edge of the Abyss.",
     link: "#apathy",
     paragraphs: [
-      "It rarely arrives like a storm. More often, detachment settles in the way dust gathers on an unused windowsill-so gradually that you mistake the grey film for the natural color of the wood.",
-      "Outside, the city continues its familiar choreography: sirens tapering off toward the avenue, coffee cups cooling on metal tables, a thousand small urgencies flickering across glass screens. None of it feels hostile; it simply feels slightly out of focus, as though watched through thick aquarium glass.",
-      "We are taught to fear grief and anger because they are loud, yet there is a quieter gravity in feeling nothing at all. Stillness can be a refuge after long noise, a room where nothing asks to be answered.",
-      "The danger is lingering there until the latch clicks shut-until you forget that the coldness inside the room is not peace, only the absence of weather.",
+      '"I wasn\'t going to die. I was merely on the brink of becoming... <em>unalive</em>," says Apathy.',
+      '"How is that different from dying?" asks Apprehension.',
+      '"Well, I always thought you were supposed to be Afraid of death. It just didn\'t feel quite right to call it that."',
+      '"Please don\'t say that!" says Apprehension. "What made you this way?"',
+      "\"When you Love the world so much, and it casts you aside. You can't help but keep Loving, it's the only thing you know how to do. You know, a while back, I used to go by a different name, but nobody calls me that anymore.\"",
+      '"What was your name in the past?"',
+      '"I think it was Hope. But I forgot why they called me that. It was such a long time ago." Apathy pauses.',
+      '"I remember meeting a Hope! You must have changed quite a bit; I barely recognised you. But why do you say you Loved the world? Why do you call it Love? I\'ve never met Love."',
+      "\"Love and I used to be quite close actually, back when I was still called Hope. We got along well. I think it's because I was similar to Love back then, only, instead of loving something real, I loved something that didn't exist yet.\"",
+      '"So you do remember! You are remembering who you were! Why have I never met the others!" exclaims Apprehension.',
+      'Apathy laughs. "I\'m afraid you only arrived after Love and Courage had already gone."',
+      '"Courage! I remember I met them briefly. Where did they go! Why can\'t we see them?"',
+      '"Courage and Love were best friends. One never saw them apart... Well, you did. Courage followed Love to the underworld soon after they separated. It\'s typical. Courage was a fool in that sense."',
+      'Apprehension looks down. "So it\'s really just us now?"',
+      'Apathy laughs. "Sure is. But don\'t worry, Apprehension! I am just like Courage!"',
+      "Apprehension looks sceptical.",
+      '"Look! Courage used to do things like this!" Apathy trots over to the edge of the Abyss, running along the precipice with arms outstretched.',
+      '"Get back here this instant! Courage would not risk his life like the fool you are!"',
+      "\"That's the thing!\" giggles Apathy. \"I'm more foolish than Foolishness. I'm more courageous than Courage! We don't need them any-more. None of this matters anyway!\"",
+      '"You are nothing like them!" spits Apprehension. "I might have never known Love, but I knew Courage first-hand. Courage told me that no matter what path you take, you always need a reason to take the next step." Apprehension huffs. "You don\'t have a reason to be, do you?"',
+      'Apathy shrugs. "Guess not," Apathy says with a blank expression.',
+      '"Then why do you exist!"',
+      'Apathy shrugs again. "Melancholy asked the same question before he left."',
+      '"This is all wrong! None of this makes sense. I can\'t be here with you. You are crazy."',
+      '"Then off you go to the others," says Apathy blankly. "No point in you sticking around for no reason."',
+      '"Off where! Where did they go?" asks Apprehension. "I will go to them, to set this all right."',
+      'Apathy walks towards the edge of the Abyss. "I\'m afraid you will have to be more foolish than me if you\'d like to meet them." Both Apathy and Apprehension stare into the abyss. "You know where you have to go, right?"',
+      "Apprehension stares into the abyss.",
+      '"Perhaps now you can see why I am the only one left."',
+      'Apprehension nods. "Yes, Apathy. I see now. I should not have said what I did; you are right." Apprehension shakes nervously. "But I don\'t know if I can do it, Apathy. I know Courage followed Love down there, but I am nothing like Courage. I am the opposite of Courage!"',
+      '"You don\'t have to be like Courage," says Apathy. "You just have to be a bit more like me."',
+      "Apprehension suddenly has a blank expression, and in that moment, it's almost difficult to tell the two of them apart.",
+      '"You are right, Apathy. I will see you later." Apprehension pauses. "Or maybe not."',
+      'Apathy laughs at the thought. "Something tells me you won\'t have to wait long!"',
     ],
   },
   {
-    title: "The Shallows",
-    year: "2020",
-    genre: "Flash Fiction",
+    title: "Fragment",
+    year: "2026",
+    genre: "Short Speculative Fiction",
     description:
-      "Early flash fiction examining what lingers just beneath the surface.",
-    link: "#the-shallows",
+      "A sudden fall gives way to an uncanny choice at the edge of an uncharted wilderness.",
+    link: "#fragment",
     paragraphs: [
-      "At low tide, the cove looked harmless-ankle-deep water warming over pale sandbars, minnows darting between smooth basalt stones.",
-      "Only when the sun dropped low enough to cut the glare from the surface could you see the darker outlines resting two feet down: the ribs of an old skiff, a rusted anchor chain, and the sudden drop-off where the shelf gave way to cold, green water.",
-      "We spent the whole afternoon wading along the edge, careful never to step past the line where the sand turned cool beneath our heels, pretending the shallow water was all there was.",
+      '"We\'re going to get hypothermia at this rate!" yells Sherry over the wind. Her hair is whipping around like crazy.',
+      '"I know, Sherry!" The rain has turned the pathway into a muddy river, and we\'ve both given up on keeping our socks dry. "Just stay focused! There might be some sort of shelter up ahead!"',
+      "Sherry nods and trudges forward. My gaze remains fixed on the path in front of me, counting each muddy footprint I pass by. In that moment, a vision of a long-lost lover surfaces. At the time, he was reading aloud to me on a warm summer's day. I could never contain myself when he put on those hilarious accents for all the characters. I breathe out, and a tightness forms in my chest. It's almost like this feeling of frustration and vulnerability incited the repressed memory.",
+      '"It\'s just up this creek here!" says Sherry.',
+      "I scold myself for letting my mind wander. My actions feel a little distant; I think the cold's getting under my skin.",
+      "Sherry chimneys up between two boulders and effortlessly scales a set of vertically stacked, jagged rocks. <em>Curse you, Sherry</em>, I think. <em>You nimble thing.</em> I sigh, standing between two obelisks. \"Just focus now,\" I tell myself, placing my feet into an indentation. My hands press against both edges; they're so cold, I can barely feel a thing. I want to call out to Sherry for help; however, I doubt she'd hear me. Instead, I continue inching my way up. Near the top, about six meters up, her head pops out over the edge, and she offers me a hand.",
+      "\"Thank goodness,\" I say. I put tension in my legs and reach out to grab her hand, though as I do so, something gives way underfoot, and our hands fail to meet. Even as I'm falling, I feel relieved in a detached sort of way: thank God I didn't pull Sherry over, and it's the last thing I can think before—",
+      "My body jerks upright, a sharp gasp catching the back of my throat. And though I lie atop a lush field, my head is spinning. I can't see Sherry anywhere, nor do I recognise a thing. My only clue is two figures standing at the precipice of a small hill up ahead. I guess the rain must have stopped since my clothes are dry. I tentatively draw nearer.",
+      "The one to the right holds a book bound by leather, clutched against her chest. A thin, black veil covers her eyes; a stone path snakes into the distance behind her. Tufts of ashen mist curl around her ankles. The other, to the left, holds a scroll, which appears blank. Her hair is tied up in a loose bun, and something about the way she sways back and forth feels familiar. Behind her are plains and mountains, and it's difficult to tell whether the clouds in the distance foreshadow a storm.",
+      '"Who are you two? And where did you take my friend?"',
+      '"We are representations of a choice you have to make," says the one with the book.',
+      '"That is right," says the scroll-bearer. "We are conjurations of your own doing. But you can only choose one of us."',
+      '"What is a conjuration?" I ask.',
+      '"I have no idea!" says the scroll-bearer. "I was just told to say that." The other offers no comment.',
+      "\"And I'm meant to choose between you? Why? How can I choose when I don't even know who you are?\"",
+      '"Because we cannot exist within the same realm. It is forbidden," says the one with the book.',
+      '"Oh!" says the one on the left. "No wonder there is this strange dividing thingy between us." She laughs, while the other has just a hint of a smile. At that point, a moth comes along and perches on her shoulder briefly, before flitting through what looks to be a semi-opaque barrier, shimmering in the air. The scroll-bearer has a wide-eyed expression, her gaze tracking the creature until it\'s caught by a gust of wind, disappearing from sight.',
+      'I shake my head, scrunching my eyes shut. I guess I need to make a decision. "Alrighty then, I choose..." I say, raising my arm. "You!" I point to the one with the scroll.',
+      '"Ah, yes! Very well," she says and fumbles around in her cloak for some time, eventually retrieving a pen.',
+      '"Run along then, child," she says, gesturing towards the open plains.',
+      '"You want me to go in there, into the wilderness, like a mad person? What if I don\'t want to?"',
+      '"The only form of madness is staying right here!" she says. "But if that is what you choose, I cannot tell you otherwise."',
+      'It is only now that I realise her hands are not weathered by time, but soft as my own, yet she calls me a child. "So much for a guide," I murmur.',
+      'She giggles. "Oh, I am not guiding you anywhere!"',
+      '"If you don\'t have answers, then why are you here? What is your purpose if not to put me on the path of righteousness?"',
+      '"I\'m not quite sure," she says. "Oh, that\'s it! I think I may have just forgotten."',
+      'I sigh. "Fine! Off we go into the wilderness like a... jolly pair of moonlings!" I trudge forwards. "No water, no map!"',
+      'She giggles. "Now you\'re starting to get it!"',
+      '"Should\'ve followed the other one," I mutter.',
+      '"You always can!" she says. "She hasn\'t gone far. Though..." She giggles, "I do find she\'s a bit of a wet rag, truly, but I\'d imagine she\'d have more answers!"',
+      '"No, it\'s fine!" I say. "I chose you after all." I soften a little, staring at the glowing sun, casting shadows behind the trees, suspended in endless twilight. "Why does the sun never rise or set?"',
+      '"Oh, it\'s rising! Just very slowly. We are quite young after all."',
+      '"Oh, so you do know something! I was testing you. I knew you were acting all elusive on purpose, spouting these equivocations to get under my skin."',
+      'She laughs. "I only know what you have already figured out for yourself, including this very statement!"',
+      '"Oh, let\'s just be off then!"',
+      "She nods, jotting down something in the scroll, and begins following me across the open plains.",
+      '"Are you going to write down everything I do in that stupid scroll of yours?"',
+      '"Only the important things!" she clarifies.',
+      '"So be it," I say. I then turn back and link her arm in mine. "But there\'s no chance you\'re hobbling along behind me, like some ankle-biter!"',
+      "She giggles. \"As you wish! Though I still can't tell you the way, even if I'm walking next to you, so what's the point?\"",
+      '"The point is if we run into a snake, that we both bloody well get bitten!"',
+      'She laughs. "You sure are a bundle of fun! Has anyone ever told you that?"',
+      '"And you\'re a good-for-nothing, pretentious little—"',
+      '"I suppose you were always a fan of self-deprecating speech."',
+      '"Shut up!" I say, then sigh. "Besides, I feel this is going to be one hell of a journey. We might as well get along."',
+    ],
+  },
+  {
+    title: "The Service",
+    year: "2026",
+    genre: "Short Sci-Fi Fiction",
+    description:
+      "A dystopian transaction where the end of a life comes with a seamless, synthetic replacement.",
+    link: "#the-service",
+    paragraphs: [
+      "Albeit freezing outside, my hands are tucked nice and snug in my hoodie pocket. I never buy myself anything. On the one hand I'm grateful, but on second thought I ought to have left it at home for the others. The alleyway I turn into is an ashe-stricken void of scorched dreams, though something about the way the white plooms curl around my feet feels right.",
+      '"It\'s basically hell if you think about it," I murmur, stopping at a doorway resembling a classic, silver gate. I push it open, entering a dimly-lit enclosure. After my eyes adjust to the covernous interior, I find an attendant standing behind a wooden bar table. "Good day sir," it says.',
+      '"You can imagine what kind of fucking day I\'ve had."',
+      '"Understandable sir. I do hope we can ease your pain." The attendant has an archaic suite and tie on, and the shelves behind are stacked with relics of a different time.',
+      '"So how much are we looking here?"',
+      '"Straight down to business then," it says. "It\'s two million for the basic service, and it goes up from there depending on whether you want to have the optional add-ons."',
+      '"Christ," I say under my breathe, partly out of habit. "Why so much?"',
+      '"The fee covers for legal costs which may come into play, and the work does not end after the creation of the clone. We also have detection and correction services should the illusion be broken."',
+      '"That\'s an arm and a leg for something literally designed to self destruct. I thought these things were the real deal, what do you mean by illusion and what the hell does legality have anything to do with this?"',
+      '"I\'d be happy to elaborate, sir," it says.',
+      "<em>Of course you're happy, you're a fucking robot programmed to be happy</em>.",
+      '"Our line do work, although fully ethical, operates in a moral grey area. Our clones are, of course, designed to be some of the highest fidelity in the industry. This means that everything from muscle tissue to bone structure and nervous system is lab grown according to your imprint. The only non-organic entity, is, of course the brain. Though it still interacts with body using nerve impulses."',
+      '"Ok, I get it. It\'s sophisticated. And what about the legal side."',
+      '"That is the other component. Although very rare, it sometimes occurs that family members see through the illusion. By some accident, the artificiality is exposed. This is why our clones are designed to exit in a more destructive means nowadays to prevent the possibility of post-mortem analysis. Although we also maintain a level of randomness to the incidents so people don\'t catch on."',
+      '"Christ," I mutter again.',
+      'The android takes a pen and places it on the table. "Family cover is also provided by the consortium through third parties, and the cost partly incentivises this aspect as well."',
+      '"Ok, I understand." I figure its my last purchase anyway, and I am very relieved that the little one will be in good hands. Lindsey will be just fine to cover for the child with her salary.',
+      '"And how soon can we do this?" I ask.',
+      '"As soon as we receive payment. Our clones take less than twelve hours to manufacture. They won\'t even notice you are gone."',
+      "<em>To hell they won't. I was a liability anyway.</em>",
+      '"If you can just sign here sir, " the robot takes out a pen and paper, sliding it across the table.',
+      'I grab the pen tentatively. "What the hell is this?"',
+      '"We like to do things old fashioned here to honour the fallen. It\'s a pen, and it works just like a stylus."',
+      "I knew it was a pen. I've just never seen one in real life before. After scanning the document, I scribble my signature at the bottom. The texture is somewhat strange: far more tactile than what I'm used to.",
+      "I then access my digital space and approve the transaction request. I'd imagine back in the day you'd never have to pay for this shit. Suicides are unheard of these days among the middle class, but many have caught wind of these types of services.",
+      "\"Please follow me, sir.\" The attendant leads me through a cool passage with subtle white lights near the ground. He has a dated coat-tail and leather shoes on. I suspect he's an android.I can't see a human doing this sort of work without resorting to an out themselves.",
+      "We enter a bright white room where the temperature drops own further. There is a single chair in the center and a console on the side.",
+      '"Any extended reality requests? A flower bed or sea-scape? Or a song, perhaps?" His hand hovers tentatively over the console.',
+      'I raise my eyebrow, intrigued. "You got any Jack Sectabound?"',
+      '"Ahh, a classic air-piano enthusiast I see."',
+      "I chuckle at its attempt at validation. The air fills with the gentle waves, and I immediately manage to relax a bit.",
+      "I go and hop on the chair. The leather is pure white, but somehow classy.",
+      '"You know what?" I say. "You\'re not half bad for an android."',
+      '"How did you know, sir?"',
+      '"Lucky guess."',
+      'The android nods, intrigued. "You have good intuition." He clasps his hands together. "Whenever you\'re ready, sir. Take all the time you need."',
+      'I take a deep breathe. "You think I\'m going to see some crazy winged beings and shit?"',
+      'He chuckles. "Perhaps. It depends what\'s in your sub-conscience, sir."',
+      "I nod, taking a moment to feel the leather in my hands; the subtle vibrations of the music on my fingertips.",
+      "This was one hell of a ride, but it's about time I wake up somewhere other than hell.",
+      "\"I'm ready.\" My hands tremble slightly: a nervous system respones. Other than that, I'm not at all afraid.",
+      "He dims the lights, and I close my eyes, remembering the time she stared at me like I was the entire world. Her eyes were swirling voids of grey, but not like the kind of grey you find when you look up at the sky. It's a light, enigmatic kind of grey, taking you in like it's the only time you feel at peace.",
+      "With a bright flash and an intense warmth, I can't help but smile for the first time in years, but also for the last time in eternity.",
     ],
   },
 ];
@@ -81,13 +193,9 @@ const POEMS: Poem[] = [
     shaped: true,
     lines: [
       "to this day ",
-
       "You're the reason i care to look ",
-
       "left                  and                   right ",
-
       "before i cross the street ",
-
       "",
       "whenever               ",
       "     i wanted",
@@ -99,7 +207,6 @@ const POEMS: Poem[] = [
       "You were a goddess",
       "of passion and fire ",
       "that cared neither for heaven ",
-
       "                       nor",
       "                       hell",
       "but the fact that You were the reason",
@@ -107,7 +214,6 @@ const POEMS: Poem[] = [
       "on the days i felt ",
       "i would shatter ",
       "with any touch",
-
       "other than Your fingertips ",
       "brushing     a   c   r   o   s   s     my cheek ",
       "",
@@ -115,19 +221,15 @@ const POEMS: Poem[] = [
       "                              You chose to go",
       "                              my heart ",
       "                             ",
-
       "                         b",
       "                               u",
       "                     r",
-
       "                               s",
-
       "                        t",
       "",
       "              with the colours of everything you ever told me ",
       "                                       which made me believe i was ok ",
       "",
-
       "give me a reason i am worthy of love",
     ],
   },
@@ -144,7 +246,6 @@ const POEMS: Poem[] = [
       "Is it the sun or the moon",
       "Suspended in endless twilight",
       "At what point does the warmth of day",
-
       "Make way for the coolness of night",
       "",
       "Silence like a heavy veil",
@@ -163,10 +264,8 @@ const POEMS: Poem[] = [
       "Into the ever-fading light",
     ],
   },
-
   {
     title: "I Wish It Was Me",
-
     year: "2026",
     genre: "Elegy & Solitude",
     lines: [
@@ -176,7 +275,6 @@ const POEMS: Poem[] = [
       "",
       "who would have guessed",
       "that you'd appear to me",
-
       "on a day so grim",
       "a husk... a shell of who you once were",
       "with the flame within burning dim",
@@ -186,11 +284,9 @@ const POEMS: Poem[] = [
       "the spark in my eye fading",
       "the surrounding darkness growing",
       "",
-
       "what difference does it make to you",
       "to cross the threshold from day to night",
       "it is me who's left staring",
-
       "at your soul take flight",
       "",
       "If it was me",
@@ -199,7 +295,6 @@ const POEMS: Poem[] = [
       "Of red and black and grey",
       "",
       "In that instant",
-
       "I had already known",
       "That your heart would turn to ash",
       "Your breath to stillness",
@@ -213,7 +308,6 @@ const POEMS: Poem[] = [
   },
   {
     title: "If We Meet Again",
-
     year: "2026",
     genre: "Love & Longing",
     lines: [
@@ -221,17 +315,14 @@ const POEMS: Poem[] = [
       "Became the name you would be known by",
       "Because when you took to the track",
       "It was as though you could fly",
-
       "",
       "It was clear to me",
       "When I first drew you in",
       "It was the night I performed a piece I composed",
       "On my baroque violin",
       "",
-
       "You ran up on stage",
       "With tears in your eyes",
-
       "And vowed to stay by my side",
       "So long as the stars lit the skies",
       "",
@@ -241,29 +332,22 @@ const POEMS: Poem[] = [
       "To hold your hand in mine",
       "",
       "Though as time passed on",
-
       "So did my initial doubt",
       "And you became that",
-
       "Which I could no longer do without",
       "",
-
       "On Sundays I'd go out",
       "To watch you train beneath the evening sun",
       "Enamoured by each stride",
       "In your graceful run",
       "",
       "I composed a piece",
-
       "For your ears alone",
       "And our mutual admiration bloomed",
       "From the seeds which you had sewn",
       "",
-
       "It was not until that fateful day",
-
       "Where, once again with tears in your eyes, you came to me",
-
       "Though this time, it was to break your vow",
       "To say that you had to leave",
       "",
@@ -289,18 +373,15 @@ const POEMS: Poem[] = [
       "Because it had done nothing",
       "But remind you of me",
       "",
-
       "So if we meet again my dear",
       "To grant your wish when we did part",
       "I will have forgotten how to play the strings",
-
       "And you will no longer be known",
       "As the girl with the hummingbird heart",
     ],
   },
   {
     title: "Luminous",
-
     year: "2026",
     genre: "Love & Longing",
     lines: [
@@ -314,12 +395,10 @@ const POEMS: Poem[] = [
       "And I could not describe to you",
       "On the night we gathered around the fire",
       "Sitting shoulder to shoulder",
-
       "That the warmth in my chest",
       "Glowing crimson red",
       "Was not ascribed to the flames",
       "But your company instead",
-
       "",
       "I was too afraid to take the hand",
       "You brushed gently against my fingers",
@@ -332,28 +411,23 @@ const POEMS: Poem[] = [
       "Arms stretched out in awe",
       "That no hues were of greater splendour",
       "Than the iridescent fragments of your child-like soul",
-
       "",
       "And only when night falls",
       "Knowing that you rest under a sky of different constellations",
       "I wondered why I ever found the stars beautiful",
       "When they only ever glowed white",
-
       "And it is only now that I realise",
       "Where all the colours have gone",
     ],
   },
-
   {
     title: "Cartography",
     year: "2026",
     genre: "Love & Longing",
     lines: [
       "Counting the knots run through my hand",
-
       "Trimming the sails to the breeze",
       "Searching for patterns in the sand",
-
       "Following constellations across the seas",
       "",
       "Though the days do feel the same",
@@ -363,16 +437,13 @@ const POEMS: Poem[] = [
       "Yet still I fear",
       "The prospect I may not reclaim",
       "The space inside your heart held dear",
-
       "",
       "And though wealth and riches are nigh",
       "When each day fades to black",
       "I can't help but ask the stars:",
       "Is it too late to turn back?",
-
       "",
       "Without you near, I've gone astray",
-
       "And I've been searching since that day",
       "Across the ocean, to try and find",
       "The life with you I left behind",
@@ -380,7 +451,6 @@ const POEMS: Poem[] = [
   },
   {
     title: "Cavity",
-
     year: "2026",
     genre: "Love & Longing",
     lines: [
@@ -544,7 +614,8 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
               {/* Story Title & Metadata */}
               <header className="mb-8">
                 <span className="block text-xs font-bold tracking-wider text-amber-700 uppercase">
-                  {activeStory.genre ?? "Short Story"} • {activeStory.year}
+                  {activeStory.genre ?? "Short Story"} &middot;{" "}
+                  {activeStory.year}
                 </span>
                 <h3 className="mt-1.5 font-serif text-2xl font-normal text-stone-900 sm:text-3xl">
                   {activeStory.title}
@@ -553,18 +624,34 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
 
               {/* Story Paragraphs */}
               <div className="space-y-5 font-serif text-lg leading-[1.85] text-stone-800">
-                {activeStory.paragraphs.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className={
-                      idx === 0
-                        ? "first-letter:float-left first-letter:mr-2.5 first-letter:font-serif first-letter:text-4xl first-letter:leading-none first-letter:text-amber-800"
-                        : ""
-                    }
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+                {activeStory.paragraphs.map((paragraph, idx) => {
+                  if (
+                    paragraph.trim() === "***" ||
+                    paragraph.trim() === "* * *"
+                  ) {
+                    return (
+                      <div
+                        key={idx}
+                        aria-hidden="true"
+                        className="py-3 text-center text-sm tracking-[0.5em] text-stone-400"
+                      >
+                        {"\u2022 \u2022 \u2022"}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <FormattedParagraph
+                      key={idx}
+                      text={paragraph}
+                      className={
+                        idx === 0
+                          ? "first-letter:float-left first-letter:mr-2.5 first-letter:font-serif first-letter:text-4xl first-letter:leading-none first-letter:text-amber-800"
+                          : undefined
+                      }
+                    />
+                  );
+                })}
               </div>
 
               {/* Bottom Story Navigation */}
@@ -619,7 +706,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                 <div className="md:col-span-4">
                   <span className="block text-xs font-bold text-amber-700">
                     {story.year}
-                    {story.genre ? ` • ${story.genre}` : ""}
+                    {story.genre ? ` \u00B7 ${story.genre}` : ""}
                   </span>
                   <h3 className="mt-0.5 font-serif text-xl font-normal text-stone-900 group-hover:text-amber-800">
                     {story.title}

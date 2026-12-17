@@ -7,6 +7,7 @@ import {
   Download,
 } from "lucide-react";
 import firstChaptersData from "../data/firstChapters.json";
+import FormattedParagraph from "./FormattedParagraph";
 
 export interface Chapter {
   number: number;
@@ -25,31 +26,6 @@ interface FirstChaptersProps {
 }
 
 /** Safely renders plain text plus <em> and <strong> tags exported from docx */
-const FormattedParagraph: React.FC<{ text: string }> = ({ text }) => {
-  const parts = text.split(/(<em>.*?<\/em>|<strong>.*?<\/strong>)/g);
-
-  return (
-    <p>
-      {parts.map((part, i) => {
-        if (part.startsWith("<em>") && part.endsWith("</em>")) {
-          return <em key={i}>{part.slice(4, -5)}</em>;
-        }
-        if (part.startsWith("<strong>") && part.endsWith("</strong>")) {
-          const inner = part.slice(8, -9);
-          if (inner.startsWith("<em>") && inner.endsWith("</em>")) {
-            return (
-              <strong key={i}>
-                <em>{inner.slice(4, -5)}</em>
-              </strong>
-            );
-          }
-          return <strong key={i}>{inner}</strong>;
-        }
-        return <React.Fragment key={i}>{part}</React.Fragment>;
-      })}
-    </p>
-  );
-};
 
 export const FirstChapters: React.FC<FirstChaptersProps> = ({
   id = "read-sample",
