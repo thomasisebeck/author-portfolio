@@ -38,7 +38,7 @@ export function App() {
     <div className="min-h-screen bg-[#fbf9f5] font-sans text-stone-900 antialiased selection:bg-amber-200/60">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         {/* Minimal Header */}
-        <header className="flex items-center justify-between border-b border-stone-200/80 py-8">
+        <header className="flex items-center justify-between border-b border-stone-200/80 py-4">
           <button
             type="button"
             onClick={() => navigateTo(ActiveSection.Novel)}

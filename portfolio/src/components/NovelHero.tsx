@@ -28,7 +28,7 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
   return (
     <section
       id="novel"
-      className="grid grid-cols-1 items-center gap-12 py-14 md:grid-cols-12 md:gap-10 md:py-20"
+      className="grid grid-cols-1 items-center gap-12 py-5 md:grid-cols-12 md:gap-10"
     >
       {/* Left Column: Intro, Blurb & Purchase/Download Actions */}
       <div className="order-2 text-center md:order-1 md:col-span-7 md:text-left">
@@ -56,7 +56,7 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
           ))}
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-4 md:justify-start">
           <a
             href={buyLink}
             target="_blank"
