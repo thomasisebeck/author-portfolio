@@ -16,4 +16,24 @@ export default defineConfig({
       "lucide-react",
     ],
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "three-vendor",
+              test: /node_modules[\\/](three|@react-three)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: "react-vendor",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 10,
+            },
+          ],
+        },
+      },
+    },
+  },
 });

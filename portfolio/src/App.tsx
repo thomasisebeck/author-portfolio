@@ -133,7 +133,6 @@ export function App() {
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
-        accessKey="YOUR_WEB3FORMS_KEY"
       />
     </div>
   );

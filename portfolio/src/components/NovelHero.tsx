@@ -1,6 +1,8 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { BookOpen, ArrowUpRight, Download } from "lucide-react";
-import { BookCard } from "./BookCard";
+const BookCard = React.lazy(() =>
+  import("./BookCard").then((m) => ({ default: m.BookCard })),
+);
 
 interface NovelHeroProps {
   eyebrow?: string;
@@ -10,7 +12,6 @@ interface NovelHeroProps {
   intro?: string;
   blurbParagraphs: string[];
   buyLink?: string;
-  epubUrl: string;
   onReadSample?: () => void;
 }
 
@@ -21,7 +22,6 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
   coverUrl = "/cover",
   intro,
   blurbParagraphs,
-  epubUrl = "/public/WhatsRightWithYou.epub",
   buyLink,
   onReadSample,
 }) => {
@@ -67,7 +67,7 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <a
-            href={epubUrl}
+            href={"/public/WhatsRightWithYou.epub"}
             download
             className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-stone-300 bg-white px-6 py-3 text-base font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
           >
@@ -78,7 +78,17 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
 
       {/* Right Column: 3D Interactive Book + Read Sample Button */}
       <div className="order-1 flex flex-col items-center md:order-2 md:col-span-5">
-        <BookCard coverUrl={coverUrl} title={title} author={author} />
+        <Suspense
+          fallback={
+            <img
+              src={`cover-fallback.webp`}
+              alt={`${title} cover`}
+              className="h-[460px] w-full rounded-md object-contain sm:h-[500px]"
+            />
+          }
+        >
+          <BookCard coverUrl={coverUrl} title={title} author={author} />
+        </Suspense>
         <span className="mt-1 text-sm text-stone-400">
           Drag to rotate 360{"\u00B0"}
         </span>

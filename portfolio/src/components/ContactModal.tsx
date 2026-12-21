@@ -4,13 +4,11 @@ import { CheckCircle2, Send, X } from "lucide-react";
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  accessKey: string;
 }
 
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
   onClose,
-  accessKey = "f61919404828236effd2c703f132634397c4dcb5d74dccbf908d4e4e6df53d4e",
 }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
