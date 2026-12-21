@@ -143,7 +143,6 @@ export const BookCard: React.FC<BookCardProps> = ({
   onReady,
 }) => {
   const [ready, setReady] = useState(false);
-  const cleanPath = coverUrl.replace(/\/$/, "");
 
   const handleReady = () => {
     setReady(true);
