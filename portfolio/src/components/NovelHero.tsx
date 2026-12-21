@@ -10,7 +10,7 @@ interface NovelHeroProps {
   intro?: string;
   blurbParagraphs: string[];
   buyLink?: string;
-  epubLink?: string;
+  epubUrl: string;
   onReadSample?: () => void;
 }
 
@@ -21,8 +21,8 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
   coverUrl = "/cover",
   intro,
   blurbParagraphs,
+  epubUrl = "/public/WhatsRightWithYou.epub",
   buyLink,
-  epubLink,
   onReadSample,
 }) => {
   return (
@@ -67,7 +67,7 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <a
-            href={epubLink}
+            href={epubUrl}
             download
             className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-stone-300 bg-white px-6 py-3 text-base font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
           >
