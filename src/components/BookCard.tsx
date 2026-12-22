@@ -152,12 +152,13 @@ export const BookCard: React.FC<BookCardProps> = ({
   return (
     <div
       aria-label={`3D interactive book cover: ${title} by ${author}`}
-      className="relative h-[460px] w-full cursor-grab active:cursor-grabbing sm:h-[500px]"
+      className="relative mx-auto h-[340px] w-[72%] max-w-[320px] cursor-grab active:cursor-grabbing sm:h-[500px] sm:w-full sm:max-w-none"
     >
       <Canvas
         camera={{ position: [0, 0, 6.2], fov: 38 }}
         dpr={[1, 2]}
         gl={{ alpha: true, antialias: true }}
+        style={{ touchAction: "pan-y" }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
         }}
@@ -194,12 +195,17 @@ export const BookCard: React.FC<BookCardProps> = ({
           frames={1}
         />
 
-        <OrbitControls enableZoom={false} enablePan={false} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          minPolarAngle={Math.PI / 2 - 0.35}
+          maxPolarAngle={Math.PI / 2 + 0.35}
+        />
       </Canvas>
 
       {/* Stays over the canvas until the first rendered 3D frame is ready */}
       <img
-        src={`cover-fallback.webp`}
+        src="cover-fallback.webp"
         alt={`${title} cover`}
         className={`pointer-events-none absolute inset-0 h-full w-full rounded-md object-contain transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"
           }`}
