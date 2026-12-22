@@ -56,7 +56,7 @@ export const NovelHero: React.FC<NovelHeroProps> = ({
           ))}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+        <div className="mt-5 flex flex-wrap items-center mb-12 justify-center gap-4 md:justify-start">
           <a
             href={buyLink}
             target="_blank"
