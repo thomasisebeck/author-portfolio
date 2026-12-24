@@ -239,9 +239,9 @@ const POEMS: Poem[] = [
       "",
       "whenever               ",
       "     i wanted",
-      "          to fall                                             to my veins",
-      "               from this world                            the pulse",
-      "                     You'd catch me                   and return ",
+      "          to fall                                       to my veins",
+      "               from this world                      the pulse",
+      "                     You'd catch me             and return ",
       "                         right before i struck the ground",
       "",
       "You were a goddess",
@@ -267,8 +267,8 @@ const POEMS: Poem[] = [
       "                               s",
       "                        t",
       "",
-      "              with the colours of everything you ever told me ",
-      "                                       which made me believe i was ok ",
+      "         with the colours of everything you ever told me ",
+      "                                   which made me believe i was ok ",
       "",
       "give me a reason i am worthy of love",
     ],
@@ -523,6 +523,63 @@ const WritingTab = {
 } as const;
 
 type WritingTab = (typeof WritingTab)[keyof typeof WritingTab];
+
+const ShapedPoem: React.FC<{ title: string; lines: string[] }> = ({
+  title,
+  lines,
+}) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const preRef = React.useRef<HTMLPreElement>(null);
+  const [scale, setScale] = useState(1);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+
+  React.useEffect(() => {
+    const container = containerRef.current;
+    const pre = preRef.current;
+    if (!container || !pre) return;
+
+    const update = () => {
+      const availableWidth = container.clientWidth;
+      const naturalWidth = pre.scrollWidth;
+      const naturalHeight = pre.scrollHeight;
+      if (!naturalWidth) return;
+
+      const nextScale = Math.min(1, availableWidth / naturalWidth);
+      setScale(nextScale);
+      setHeight(naturalHeight * nextScale);
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [title, lines]);
+
+  return (
+    <div className="rounded-lg border border-stone-200/80 bg-[#fbf9f5] px-3 py-4 sm:p-7">
+      <div
+        ref={containerRef}
+        className="relative w-full overflow-hidden"
+        style={{ height }}
+      >
+        <pre
+          ref={preRef}
+          className="absolute top-0 left-0 min-w-max origin-top-left font-mono text-[13px] leading-[1.65] text-stone-800"
+          style={{ transform: `scale(${scale})` }}
+        >
+          {lines.map((line, idx) => (
+            <FadeInPoemLine
+              key={`${title}-${idx}`}
+              line={line}
+              delayMs={idx * 50}
+              isShaped
+            />
+          ))}
+        </pre>
+      </div>
+    </div>
+  );
+};
 
 export const StoriesSection: React.FC<StoriesSectionProps> = ({
   heading = "Selected Writing",
@@ -826,18 +883,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
 
               {/* Poem Body: Shaped Monospace Box vs Standard Serif Stanzas */}
               {currentPoem.shaped ? (
-                <div className="overflow-x-auto rounded-lg border border-stone-200/80 bg-[#fbf9f5] p-5 sm:p-7">
-                  <pre className="min-w-max font-mono text-[11px] leading-[1.65] text-stone-800 sm:text-xs md:text-[13px]">
-                    {currentPoem.lines.map((line, idx) => (
-                      <FadeInPoemLine
-                        key={`${currentPoem.title}-${idx}`}
-                        line={line}
-                        delayMs={idx * 50}
-                        isShaped
-                      />
-                    ))}
-                  </pre>
-                </div>
+                <ShapedPoem
+                  title={currentPoem.title}
+                  lines={currentPoem.lines}
+                />
               ) : (
                 <div className="min-h-[220px] space-y-1.5 font-serif text-lg leading-relaxed text-stone-700 sm:text-[1.2rem]">
                   {currentPoem.lines.map((line, idx) =>
@@ -855,18 +904,19 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
               )}
 
               {/* Carousel Controls */}
-              <div className="mt-10 flex items-center justify-between border-t border-stone-200/70 pt-6">
+              <div className="mt-10 flex items-center justify-between gap-3 border-t border-stone-200/70 pt-6">
                 <button
                   type="button"
                   onClick={handlePrevPoem}
                   aria-label="Previous poem"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white p-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950 sm:px-4 sm:py-2"
                 >
-                  <ChevronLeft className="h-4 w-4" /> Previous
+                  <ChevronLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">Previous</span>
                 </button>
 
                 {/* Pagination Dots */}
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                   {orderedIndices.map((idx) => (
                     <button
                       key={poems[idx].title}
@@ -874,7 +924,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                       onClick={() => setPoemIndex(idx)}
                       aria-label={`Read ${poems[idx].title}`}
                       className={`h-2 cursor-pointer rounded-full transition-all ${idx === poemIndex
-                        ? "w-6 bg-amber-700"
+                        ? "w-5 bg-amber-700 sm:w-6"
                         : "w-2 bg-stone-300 hover:bg-stone-400"
                         }`}
                     />
@@ -885,9 +935,10 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   type="button"
                   onClick={handleNextPoem}
                   aria-label="Next poem"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-stone-300 bg-white p-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-900 hover:text-stone-950 sm:px-4 sm:py-2"
                 >
-                  Next <ChevronRight className="h-4 w-4" />
+                  <span className="hidden sm:inline">Next</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
